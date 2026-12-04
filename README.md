@@ -63,11 +63,11 @@ pip install pyaudio
 
 ### 3. Create the SQLite database
 
-The app opens `jarvis.db` in the repository root, but the table-creation code in `engine/db.py` is commented out. Create the tables once:
+The app opens `jarvis.db` in the repository root, but the table-creation code in `engine/db.py` is commented out. Save the following as `init_db.py` in the repository root:
 
-```bash
-python - <<'PY'
+```python
 import sqlite3
+
 con = sqlite3.connect("jarvis.db")
 con.executescript("""
 CREATE TABLE IF NOT EXISTS sys_command (
@@ -87,7 +87,13 @@ CREATE TABLE IF NOT EXISTS info (
 """)
 con.commit()
 con.close()
-PY
+print("Created jarvis.db")
+```
+
+Then run it once:
+
+```bash
+python init_db.py
 ```
 
 You can then add commands and contacts through the UI, or insert rows directly.
